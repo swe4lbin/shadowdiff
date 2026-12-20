@@ -1,0 +1,19 @@
+{
+  "name": "@shadowdiff/cli",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "shadowdiff": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@shadowdiff/core": "workspace:*",
+    "@shadowdiff/config-gen": "workspace:*",
+    "@shadowdiff/dashboard": "workspace:*",
+    "zod": "^3.23.8"
+  }
+}

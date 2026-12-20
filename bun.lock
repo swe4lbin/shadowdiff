@@ -1,0 +1,63 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "shadowdiff",
+      "devDependencies": {
+        "bun-types": "^1.3.14",
+      },
+    },
+    "packages/cli": {
+      "name": "@shadowdiff/cli",
+      "version": "0.1.0",
+      "bin": {
+        "shadowdiff": "./src/index.ts",
+      },
+      "dependencies": {
+        "@shadowdiff/config-gen": "workspace:*",
+        "@shadowdiff/core": "workspace:*",
+        "@shadowdiff/dashboard": "workspace:*",
+        "zod": "^3.23.8",
+      },
+    },
+    "packages/config-gen": {
+      "name": "@shadowdiff/config-gen",
+      "version": "0.1.0",
+      "dependencies": {
+        "@shadowdiff/core": "workspace:*",
+      },
+    },
+    "packages/core": {
+      "name": "@shadowdiff/core",
+      "version": "0.1.0",
+      "dependencies": {
+        "zod": "^3.23.8",
+      },
+    },
+    "packages/dashboard": {
+      "name": "@shadowdiff/dashboard",
+      "version": "0.1.0",
+      "dependencies": {
+        "@shadowdiff/core": "workspace:*",
+      },
+    },
+  },
+  "packages": {
+    "@shadowdiff/cli": ["@shadowdiff/cli@workspace:packages/cli"],
+
+    "@shadowdiff/config-gen": ["@shadowdiff/config-gen@workspace:packages/config-gen"],
+
+    "@shadowdiff/core": ["@shadowdiff/core@workspace:packages/core"],
+
+    "@shadowdiff/dashboard": ["@shadowdiff/dashboard@workspace:packages/dashboard"],
+
+    "@types/node": ["@types/node@18.19.130", "", { "dependencies": { "undici-types": "~5.26.4" } }, "sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg=="],
+
+    "bun-types": ["bun-types@1.3.14", "", { "dependencies": { "@types/node": "*" } }, "sha512-4N0ig0fEomHt5R0KCFWjovxow98rIoRwKolrYdCcknNwMekCXRnWEUvgu5soYV8QXtVsrUD8B95MBOZGPvr6KQ=="],
+
+    "undici-types": ["undici-types@5.26.5", "", {}, "sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA=="],
+
+    "zod": ["zod@3.25.76", "", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
+  }
+}

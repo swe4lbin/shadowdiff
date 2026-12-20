@@ -1,0 +1,36 @@
+{
+  "name": "@shadowdiff/desktop",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "ShadowDiff desktop shell — native window wrapping the Bun-served dashboard",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.shadowdiff.desktop",
+    "productName": "ShadowDiff",
+    "files": [
+      "main.js",
+      "preload.js",
+      "launcher.ts"
+    ],
+    "extraResources": [
+      {
+        "from": "../../packages",
+        "to": "packages",
+        "filter": ["**/*", "!**/*.test.ts", "!**/node_modules/.cache/**"]
+      }
+    ],
+    "win": { "target": ["nsis"] },
+    "mac": { "target": ["dmg"], "category": "public.app-category.developer-tools" },
+    "linux": { "target": ["AppImage"] }
+  }
+}
